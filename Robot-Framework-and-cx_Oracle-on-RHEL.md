@@ -1,5 +1,10 @@
 ## Here will see how to setup your RHEL Linux to work with Robot Framework and cx_Oracle
 
+### Pre Requisite:
+
+  Python is mandatory for this (By Default python is default for all Linux distributions)
+  if u like to install any other version of python follow this article. ([Python installtion on RHEL](https://github.com/devilrancy/robot-cx-python/blob/master/2.7/Dockerfile))
+
 ### Index:
 
 <!-- MDTOC maxdepth:6 firsth1:0 numbering:0 flatten:0 bullets:1 updateOnSave:1 -->
@@ -11,9 +16,12 @@
 - [2. Install **pip** module for Python Package Management](#pip-installation)
   - [2.1. Download the pip python file](#pip-file-down)
   - [2.2. Install the downloaded pip python file](#pip-file-install)
-- [3. Install required Robot Framework & supporting Libraries](#rf-installation)
-  - [3.1. Create a requirements file](#req-file-create)
-  - [3.2. Install all the requirements](#req-file-installation)
+- [3. Download and Configure pip cx_Oracle module](#cx-oracle-installation)
+  - [3.1. Download the pip cx_Oracle RPM Package](#cx-oracle-down)
+  - [3.2. Install downloaded pip cx_Oracle RPM Package](#cx-oracle-install)
+- [4. Install required Robot Framework & supporting Libraries](#rf-installation)
+  - [4.1. Create a requirements file](#req-file-create)
+  - [4.2. Install all the requirements](#req-file-installation)
 
 <!-- /MDTOC -->
 
@@ -37,3 +45,41 @@
     > echo export PATH=$ORACLE_HOME/bin:$PATH >> ~/.bashrc
 
   This also throws them into the bashrc so they will be there next time. 
+
+#### 2. Install **pip** module for Python Package Management
+
+#### 2.1. Download the pip python file
+
+    > curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"
+
+#### 2.2. Install the downloaded pip python file
+
+    > python get-pip.py
+
+#### 3. Download and Configure pip cx_Oracle module
+
+#### 3.1. Download the pip cx_Oracle RPM Package
+
+    > wget https://pypi.python.org/packages/0f/52/b441ff86b4ac71bcb324045f5898021fc1421f025d77e9932733815eaf48/cx_Oracle-5.2.1-12c-py27-1.x86_64.rpm
+
+#### 3.2. Install downloaded pip cx_Oracle RPM Package
+
+    > sudo rpm -ivh cx_Oracle-5.2.1-12c-py27-1.x86_64.rpm
+
+#### 4. Install required Robot Framework & supporting Libraries
+
+#### 4.1. Create a requirements file
+
+##### requirements.txt:
+```
+ cx_Oracle
+ lxml
+ robotframework
+ robotframework-httplibrary
+ robotframework-requests
+ robotframework-selenium2library
+```
+
+#### 4.2. Install all the requirements
+
+    > pip install -r requirements.txt
