@@ -16,12 +16,15 @@
 - [2. Install **pip** module for Python Package Management](#pip-installation)
   - [2.1. Download the pip python file](#pip-file-down)
   - [2.2. Install the downloaded pip python file](#pip-file-install)
-- [3. Download and Configure pip cx_Oracle module](#cx-oracle-installation)
+- [3. Download and Configure **pip cx_Oracle module**](#cx-oracle-installation)
   - [3.1. Download the pip cx_Oracle RPM Package](#cx-oracle-down)
   - [3.2. Install downloaded pip cx_Oracle RPM Package](#cx-oracle-install)
-- [4. Install required Robot Framework & supporting Libraries](#rf-installation)
+- [4. Install required **Robot Framework & supporting Libraries**](#rf-installation)
   - [4.1. Create a requirements file](#req-file-create)
   - [4.2. Install all the requirements](#req-file-installation)
+- [5. Test whether the installations were proper or not](#test-installation)
+  - [5.1. Test the cx_Oracle installation](#test-cx-oracle)
+  - [5.2. Test the Robot Framework installation](#test-robot)
 
 <!-- /MDTOC -->
 
@@ -83,3 +86,19 @@
 #### 4.2. Install all the requirements
 
     > pip install -r requirements.txt
+
+#### 5. Test whether the installations were proper or not
+
+#### 5.1. Test the cx_Oracle installation
+
+    > python -c "import cx_Oracle"
+
+NOTE: If this returned without any **error** that means the installation was proper. 
+
+#### 5.2. Test the Robot Framework installation
+
+    > pybot --version
+    OR
+    > robot --version
+
+NOTE: You can use any of the above mentioned commands to verify the installation of Robot Framework and it should return the version of package installed.
