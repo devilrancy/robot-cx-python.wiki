@@ -93,7 +93,7 @@
 
     > python -c "import cx_Oracle"
 
-NOTE: If this returned without any **error** that means the installation was proper. 
+**NOTE:**  If this returned without any **error** that means the installation was proper. 
 
 #### 5.2. Test the Robot Framework installation
 
@@ -101,4 +101,4 @@ NOTE: If this returned without any **error** that means the installation was pro
     OR
     > robot --version
 
-NOTE: You can use any of the above mentioned commands to verify the installation of Robot Framework and it should return the version of package installed.
+**NOTE:**  You can use any of the above mentioned commands to verify the installation of Robot Framework and it should return the version of package installed.
